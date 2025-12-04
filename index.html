@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL HADY Salma - Accueil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(52, 152, 219, 0.1), transparent);
+            animation: shine 6s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .avatar {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 5px solid #3498db;
+            margin: 0 auto 30px;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(52, 152, 219, 0.4);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 25%;
+            transition: transform 0.5s ease;
+        }
+
+        .avatar:hover img {
+            transform: scale(1.05);
+        }
+
+        .avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2c3e50, #1a1a2e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 80px;
+            color: #3498db;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            z-index: 2;
+        }
+
+        .title {
+            font-size: 1.8rem;
+            color: #bdc3c7;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #ecf0f1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(90deg, #2980b9, #3498db);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 50px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 15px;
+            width: 250px;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(52, 152, 219, 0.2);
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .feature i {
+            font-size: 2.5rem;
+            color: #2ecc71;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+            color: #3498db;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #3498db;
+            transform: translateY(-5px);
+        }
+
+        .linkedin { color: #0077b5 !important; }
+        .github { color: #f5f5f5 !important; }
+        .email { color: #ea4335 !important; }
+        .phone { color: #34af23 !important; }
+
+        .social-links a:hover i {
+            color: white !important;
+        }
+
+        footer {
+            margin-top: 50px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 3;
+        }
+
+        .language-selector select {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: 1px solid #3498db;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+        .delay-3 { animation-delay: 0.9s; }
+        .delay-4 { animation-delay: 1.2s; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .title { font-size: 1.5rem; }
+            .description { font-size: 1.1rem; }
+            .container { padding: 30px 20px; }
+            .avatar { width: 180px; height: 180px; }
+            .feature { width: 100%; max-width: 300px; }
+            .language-selector { position: static; margin-bottom: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .cta-button { padding: 15px 30px; font-size: 1.2rem; }
+            .avatar { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="language-selector">
+        <select onchange="changeLanguage(this.value)">
+            <option value="fr">🇫🇷 Français</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="ar">🇲🇦 العربية</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <div class="avatar fade-in">
+            <img src="photo-profil.jpg" alt="EL HADY Salma" id="profile-photo" onerror="this.style.display='none'; document.getElementById('placeholder').style.display='flex';">
+            <div class="avatar-placeholder" id="placeholder" style="display: none;">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+        
+        <h1 class="fade-in">EL HADY SALMA</h1>
+        
+        <p class="title fade-in delay-1">Élève Ingénieur en Génie Mécatronique</p>
+        
+        <p class="description fade-in delay-1">
+            Passionnée par la mécanique, l'automatisme et l'innovation industrielle. 
+            Je mets mes compétences en conception mécanique, automatisation et programmation 
+            au service de solutions techniques fiables, efficaces et orientées vers l'excellence.
+        </p>
+        
+        <a href="CV%20EL%20HADY%20Salma.html" class="cta-button fade-in delay-2" id="portfolio-link">
+            <i class="fas fa-external-link-alt" style="margin-right: 10px;"></i>
+            ACCÉDER À MON PORTFOLIO
+        </a>
+        
+        <div class="features">
+            <div class="feature fade-in delay-1">
+                <i class="fas fa-cogs"></i>
+                <h3>Conception & Simulation</h3>
+                <p>SOLIDWORKS, CATIA, MATLAB, ABAQUS</p>
+            </div>
+            
+            <div class="feature fade-in delay-2">
+                <i class="fas fa-microchip"></i>
+                <h3>Automatisme & Programmation</h3>
+                <p>STEP 7, Arduino, ESP32, Python, C/C++</p>
+            </div>
+            
+            <div class="feature fade-in delay-3">
+                <i class="fas fa-code"></i>
+                <h3>Développement Web</h3>
+                <p>HTML, CSS, JavaScript, VHDL</p>
+            </div>
+        </div>
+        
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/" target="_blank" class="linkedin">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://github.com/" target="_blank" class="github">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="mailto:salmaelhady2003@gmail.com" class="email">
+                <i class="fas fa-envelope"></i>
+            </a>
+            <a href="tel:0609256061" class="phone">
+                <i class="fas fa-phone"></i>
+            </a>
+        </div>
+    </div>
+    
+    <footer class="fade-in delay-4">
+        <p>© 2025 EL HADY Salma - Tous droits réservés</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">
+            <i class="fas fa-map-marker-alt" style="margin-right: 5px;"></i>
+            Maroc | École Nationale des Sciences Appliquées de Tétouan
+        </p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(el => {
+                el.style.animationDelay = el.classList.contains('delay-1') ? '0.3s' :
+                                          el.classList.contains('delay-2') ? '0.6s' :
+                                          el.classList.contains('delay-3') ? '0.9s' :
+                                          el.classList.contains('delay-4') ? '1.2s' : '0s';
+            });
+        });
+
+        function changeLanguage(lang) {
+            const messages = {
+                fr: {
+                    title: "Élève Ingénieur en Génie Mécatronique",
+                    desc: "Passionnée par la mécanique, l'automatisme et l'innovation industrielle. Je mets mes compétences en conception mécanique, automatisation et programmation au service de solutions techniques fiables, efficaces et orientées vers l'excellence.",
+                    button: "ACCÉDER À MON PORTFOLIO",
+                    footer: "Maroc | École Nationale des Sciences Appliquées de Tétouan"
+                },
+                en: {
+                    title: "Engineering Student in Mechatronics",
+                    desc: "Passionate about mechanics, automation and industrial innovation. I put my skills in mechanical design, automation and programming at the service of reliable, efficient and excellence-oriented technical solutions.",
+                    button: "ACCESS MY PORTFOLIO",
+                    footer: "Morocco | National School of Applied Sciences of Tetouan"
+                },
+                ar: {
+                    title: "طالبة مهندسة في الميكاترونيك",
+                    desc: "شغوفة بالميكانيكا والأتمتة والابتكار الصناعي. أضع مهاراتي في التصميم الميكانيكي والأتمتة والبرمجة في خدمة الحلول التقنية الموثوقة والفعالة والمتوجهة نحو التميز.",
+                    button: "الدخول إلى ملفي الشخصي",
+                    footer: "المغرب | المدرسة الوطنية للعلوم التطبيقية بتطوان"
+                }
+            };
+            
+            document.querySelector('.title').textContent = messages[lang].title;
+            document.querySelector('.description').textContent = messages[lang].desc;
+            document.querySelector('.cta-button').innerHTML = `<i class="fas fa-external-link-alt" style="margin-right: 10px;"></i>${messages[lang].button}`;
+            document.querySelector('footer p:nth-child(2)').innerHTML = `<i class="fas fa-map-marker-alt" style="margin-right: 5px;"></i>${messages[lang].footer}`;
+        }
+
+        function createParticles() {
+            const container = document.querySelector('.container');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = 'rgba(52, 152, 219, 0.5)';
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.zIndex = '1';
+                container.appendChild(particle);
+                
+                animateParticle(particle);
+            }
+        }
+
+        function animateParticle(particle) {
+            let x = parseFloat(particle.style.left);
+            let y = parseFloat(particle.style.top);
+            let dx = (Math.random() - 0.5) * 0.5;
+            let dy = (Math.random() - 0.5) * 0.5;
+            
+            function move() {
+                x += dx;
+                y += dy;
+                
+                if (x < 0 || x > 100) dx = -dx;
+                if (y < 0 || y > 100) dy = -dy;
+                
+                particle.style.left = x + '%';
+                particle.style.top = y + '%';
+                
+                requestAnimationFrame(move);
+            }
+            
+            move();
+        }
+
+        window.onload = function() {
+            createParticles();
+        };
+    </script>
+</body>
+</html>
